@@ -1,1 +1,1 @@
-echo ca2 bash CD AI from Marin Weis
+echo "ca2 bash CD AI from Marin Weis"
