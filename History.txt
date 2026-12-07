@@ -1,0 +1,567 @@
+    1  mkdir -p mergeTest && cd mergeTest
+    2  git clone git@github.com:Marin-Weis/devsopsProj.git
+    3  cd devsopsProj
+    4  git merge origin/ONE-V1
+    5  git merge origin/ONE-V2
+    6  echo -e '#!/bin/bash\necho "ONE(1)"' > count1.sh
+    7  git add count1.sh
+    8  git commit -m "Resolved merge conflict keeping ONE-V1"
+    9  git push origin main
+   10  cd ~
+   11  mkdir -p v1-2 && cd v1-2
+   12  git clone git@github.com:Marin-Weis/devsopsProj.git
+   13  cd devsopsProj
+   14  git checkout -b TWO-V1
+   15  echo -e '#!/bin/bash\necho "TWO(2)"' > count2.sh
+   16  git add count2.sh
+   17  git commit -m "Update count2 to TWO(2)"
+   18  git push -u origin TWO-V1
+   19  cd ~
+   20  mkdir -p v2-2 && cd v2-2
+   21  git clone git@github.com:Marin-Weis/devsopsProj.git
+   22  cd devsopsProj
+   23  git checkout -b TWO-V2
+   24  echo -e '#!/bin/bash\necho "2(TWO)"' > count2.sh
+   25  git add count2.sh
+   26  git commit -m "Update count2 to 2(TWO)"
+   27  git push -u origin TWO-V2
+   28  cd ~
+   29  git clone git@github.com:pearse1104/<votre_numéro_étudiant>.git
+   30  cd <votre_numéro_étudiant>
+   31  cd ~
+   32  git clone git@github.com:pearse1104/A00082578.git
+   33  cd A00082578
+   34  echo "Hello from Marin Weis" > hello.txt
+   35  git add hello.txt
+   36  git commit -m "Add hello.txt"
+   37  git branch -M main
+   38  git push -u origin main
+   39  ssh-keygen -t ed25519 -C "votre_email@tudublin.ie"
+   40  ssh-keygen -t ed25519 -C "A00082578@tudublin.ie"
+   41  cat ~/.ssh/id_ed25519.pub
+   42  cd ~/devops26/devopsProj1
+   43  cd ~/devops26/devopsProj
+   44  git clone git@github.com:Marin-Weis/devsopsProj.git
+   45  cd devsopsProj
+   46  git checkout main
+   47  for i in {1..9}; do   next=$((i + 1)); done
+   48  chmod +x count*.sh
+   49  for i in {1..9}; do   next=$((i + 1));   printf '#!/bin/bash\necho %d\nbash count%d.sh\n' "$i" "$next" > "count${i}.sh"; done
+   50  printf '#!/bin/bash\necho TEN\n' > count10.sh
+   51  chmod +x count*.sh
+   52  bash count1.sh
+   53  git add count*.sh
+   54  git commit -m "Add all 10 count scripts for lab 4"
+   55  git push origin main
+   56  gh repo create lab6 --public
+   57  gh api -X PUT /repos/Marin-Weis/lab6/collaborators/Marin221
+   58  gh auth login
+   59  gh repo create lab6 --public
+   60  gh api -X PUT /repos/Marin-Weis/lab6/collaborators/Marin221
+   61  git config --global user.name "Marin Weis"
+   62  git config --global user.email "A00082578@myTUdublin.ie"
+   63  git clone https://github.com/pearse1104/A00082578.git
+   64  cd A00082578
+   65  echo "hello" > hello.txt
+   66  git add hello.txt
+   67  git commit -m "Ajout du fichier hello.txt"
+   68  git push origin main
+   69  cd ..
+   70  mkdir lab6_local
+   71  cd lab6_local
+   72  echo 'gh repo create lab6 --public --clone' > q1.sh
+   73  bash q1.sh
+   74  cd lab6
+   75  gh repo clone lab6
+   76  mv q1.sh lab6/
+   77  cd lab6
+   78  echo 'gh api -X PUT /repos/Marin-Weis/lab6/collaborators/Marin221' > q2.sh
+   79  bash q2.sh
+   80  echo 'gh api /repos/Marin-Weis/lab6/collaborators' > q3.sh
+   81  bash q3.sh
+   82  echo 'gh api -X DELETE /repos/Marin-Weis/lab6/collaborators/Marin221' > q4.sh
+   83  bash q4.sh
+   84  echo 'gh issue create --title "create helloworld echo file" --body "echo hello Pearse from lab6" --assignee "@me" --label "enhancement"' > q5.sh
+   85  bash q5.sh
+   86  git checkout -b Q12345
+   87  git add q1.sh q2.sh q3.sh q4.sh q5.sh
+   88  git commit -m "Scripts Q1 a Q5"
+   89  git push -u origin Q12345
+   90  echo 'gh pr create --base main --head Q12345 --title "Merge scripts Q1 to Q5" --body "Pull request lab6"' > q7.sh
+   91  bash q7.sh
+   92  echo 'gh pr merge --merge' > q8.sh
+   93  bash q8.sh
+   94  git checkout main
+   95  git pull origin main
+   96  # 1. Télécharger la vraie branche main depuis GitHub
+   97  git fetch origin main
+   98  # 2. Basculer sur cette branche main
+   99  git checkout main
+  100  # 3. Récupérer vos scripts q1 à q5 depuis l'ancienne branche
+  101  git checkout Q12345 -- q1.sh q2.sh q3.sh q4.sh q5.sh
+  102  # 4. Supprimer l'ancienne branche locale défectueuse
+  103  git branch -D Q12345
+  104  # 5. Recréer la branche Q12345 correctement branchée sur main
+  105  git checkout -b Q12345
+  106  # 6. Ajouter, valider et forcer l'envoi vers GitHub
+  107  git add q1.sh q2.sh q3.sh q4.sh q5.sh
+  108  git commit -m "Scripts Q1 a Q5"
+  109  git push -f -u origin Q12345
+  110  bash q7.sh
+  111  bash q8.sh
+  112  # 1. Revenir sur main et la mettre à jour
+  113  git checkout main
+  114  git pull origin main
+  115  # 2. Ajouter, valider et pousser q7 et q8
+  116  git add q7.sh q8.sh
+  117  git commit -m "Ajout des scripts Q7 et Q8"
+  118  git push origin main
+  119  git fetch origin main
+  120  git checkout main
+  121  git pull origin main --rebase
+  122  git branch -D Q12345
+  123  git checkout -b Q12345
+  124  git add q1.sh q2.sh q3.sh q4.sh q5.sh
+  125  git commit -m "Add scripts Q1 to Q5"
+  126  git push -f -u origin Q12345
+  127  bash q7.sh
+  128  bash q8.sh
+  129  git checkout main
+  130  git pull origin main
+  131  git add q7.sh q8.sh
+  132  git commit -m "Add scripts Q7 and Q8"
+  133  git push origin main
+  134  # 1. Annule le dernier commit localement (garde les fichiers intacts mais annule le "git add")
+  135  git reset HEAD~1
+  136  # 2. Force GitHub à revenir en arrière pour supprimer ce commit en ligne
+  137  git push -f origin main
+  138  git checkout main
+  139  git pull origin main
+  140  git add q7.sh q8.sh
+  141  git commit -m "Add scripts Q7 and Q8"
+  142  git push origin main
+  143  git checkout Q12345
+  144  git reset HEAD~1
+  145  git push -f origin Q12345
+  146  git checkout main
+  147  git add q7.sh q8.sh
+  148  git commit -m "Add scripts Q7 and Q8"
+  149  git push origin main
+  150  gh auth login
+  151  gh repo list
+  152  gh auth login
+  153  git config --global user.name "A00082578"
+  154  git config --global user.email "A00082578@myTUDublin.ie"
+  155  gh auth login
+  156  git config --global user.name "A00082578 Marin Weis"
+  157  git config --global user.email "A00082578@myTUDublin.ie"
+  158  git clone pearse1104/CA1-Monday
+  159  git clone https://pearse1104/CA1-Monday
+  160  git clone https://github.com/pearse1104/CA1-MONDAY.git
+  161  cd CA1-MONDAY/
+  162  bash runme.sh
+  163  ls
+  164  bash runme.txt
+  165  ls
+  166  cd ..
+  167  gh repo create
+  168  git clone https://github.com/pearse1104/A00082578.git
+  169  cd pearse1104
+  170  cd..
+  171  ls
+  172  cd A00082578/
+  173  ls
+  174  cd ..
+  175  cd CA1-MONDAY/
+  176  ls
+  177  nano runme.txt 
+  178  cd ..
+  179  cd A00082578/
+  180  echo 
+  181  echo `echo $USER > me.txt`
+  182  echo `echo $USER > me.txt` > runme.txt
+  183  bash runme.txt 
+  184  git add runme.txt me.txt 
+  185  git commit -m "commit Q8"
+  186  git push -u origin main
+  187  git switch -c ca1branch
+  188  nano me.txt 
+  189  git add me.txt 
+  190  git commit -m "ca1ver2"
+  191  git push -u origin ca1branch 
+  192  git switch main
+  193  git merge ca1branch 
+  194  git push -u origin main
+  195  history > history.txt
+  196  git add history.txt 
+  197  git commit -m "final commit exam CA1"
+  198  git push -u origin main
+  199  cd ..
+  200  cd CA1-MONDAY/
+  201  ls
+  202  rm me.txt
+  203  bash runme.txt 
+  204  ls
+  205  cd ..
+  206  cd devopsCA1/
+  207  echo `echo $USER > me.txt` > runme.txt
+  208  bash runme.txt 
+  209  git add runme.txt me.txt 
+  210  git commit -m "Initial Commit"
+  211  git push -u origin main
+  212  gh auth login 
+  213  mkdir lab9 && cd lab9
+  214  git init
+  215  gh auth login 
+  216  git init
+  217  gh repo create lab9 --public --source=. --remote=origin
+  218  gh label create "EPIC" --color "E66A17"
+  219  gh issue create --title "do lab9" --label "EPIC" --body "Epic issue"
+  220  gh issue create --title "create validate-data script" --label "enhancement" --assignee "@me" --body "Script to validate data"
+  221  gh issue create --title "create yaml test script" --label "enhancement" --assignee "@me" --body "GitHub Actions workflow"
+  222  nano validate-data.sh
+  223  chmod +x validate-data.sh
+  224  nano validate-data.sh
+  225  bash validate-data.sh "marin weis" "A00082578"
+  226  gh issue create --title "create yaml test script" --label "enhancement" --assignee "@me"
+  227  mkdir -p .github/workflows
+  228  nano .github/workflows/basictests.yml
+  229  git add validate-data.sh .github/
+  230  git commit -m "Initial commit: script and action"
+  231  git branch -M main
+  232  git push -u origin main
+  233  gh issue create --title "create project view" --label "enhancement" --assignee "@me"
+  234  gh issue create --title "create test branch" --label "enhancement" --assignee "@me"
+  235  git checkout -b test
+  236  # Cette commande remplace le "15" par "20" directement dans le fichier
+  237  sed -i 's/-le 15/-le 20/g' validate-data.sh
+  238  git add validate-data.sh
+  239  git commit -m "Update length to 20 chars"
+  240  git push -u origin test
+  241  history > history.txt
+  242  nano history.txt
+  243  git add history.txt
+  244  git commit -m "Add lab history"
+  245  git push origin test
+  246  git checkout main
+  247  git merge test
+  248  git push origin main
+  249  tar xvf doc.tar
+  250  cd docker-bash
+  251  docker build -t bash .
+  252  docker run -t bash
+  253  cd ../docker-your-bash
+  254  nano Dockerfile
+  255  docker build -t ur-bash .
+  256  docker run -t ur-bash
+  257  docker images
+  258  cd ~/docker-bash
+  259  docker run -t bash
+  260  cd ../docker-your-bash
+  261  nano Dockerfile
+  262  docker build -t ur-bash .
+  263  docker run -t ur-bash
+  264  docker images
+  265  cd ../docker-py2test
+  266  docker build -t py2test .
+  267  docker run -t py2test
+  268  cd ../docker-py3test
+  269  nano Dockerfile
+  270  docker build -t py3test .
+  271  docker run -t py3test
+  272  docker ps -a
+  273  docker images
+  274  gh auth login 
+  275  mkdir lab11 && cd lab11
+  276  git init
+  277  gh repo create lab11 --public --source=. --remote=origin
+  278  git branch -M main
+  279  cat <<'EOF' > index.html
+  280  <!DOCTYPE html>
+  281  <html lang="en">
+  282  <head>
+  283    <meta charset="UTF-8">
+  284    <title>Lab 11 CD</title>
+  285  </head>
+  286  <body>
+  287    <p>Hello from CD lab</p>
+  288  </body>
+  289  </html>
+  290  EOF
+  291  mkdir -p .github/workflows
+  292  cat <<'EOF' > .github/workflows/cicd.yml
+  293  name: HTML CI/CD Pipeline
+  294  on:
+  295    push:
+  296      branches:
+  297        - main
+  298  permissions:
+  299    contents: read
+  300    pages: write
+  301    id-token: write
+  302  concurrency:
+  303    group: "pages"
+  304    cancel-in-progress: false
+  305  jobs:
+  306    ci-test:
+  307      runs-on: ubuntu-latest
+  308      steps:
+  309        - name: Checkout code
+  310          uses: actions/checkout@v4
+  311        - name: Validate HTML syntax
+  312          uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+  313          with:
+  314            root: .
+  315    cd-deploy:
+  316      needs: ci-test
+  317      runs-on: ubuntu-latest
+  318      environment:
+  319        name: github-pages
+  320        url: ${{ steps.deployment.outputs.page_url }}
+  321      steps:
+  322        - name: Checkout code
+  323          uses: actions/checkout@v4
+  324        - name: Setup Pages
+  325          uses: actions/configure-pages@v5
+  326        - name: Upload artifact
+  327          uses: actions/upload-pages-artifact@v3
+  328          with:
+  329            path: '.'
+  330        - name: Deploy to GitHub Pages
+  331          id: deployment
+  332          uses: actions/deploy-pages@v4
+  333  EOF
+  334  git add .
+  335  git commit -m "cicd v1"
+  336  git push -u origin main
+  337  cat <<'EOF' > index.html
+  338  <!DOCTYPE html>
+  339  <html lang="en">
+  340  <head>
+  341    <meta charset="UTF-8">
+  342    <title>Lab 11 CD</title>
+  343  </head>
+  344  <body>
+  345    <p>Hello from CD lab</h1>
+  346  </body>
+  347  </html>
+  348  EOF
+  349  git add index.html
+  350  git commit -m "cicd v2"
+  351  git push
+  352  git commit -m "cicd v2"
+  353  cat <<'EOF' > index.html
+  354  <!DOCTYPE html>
+  355  <html lang="en">
+  356  <head>
+  357    <meta charset="UTF-8">
+  358    <title>Lab 11 CD</title>
+  359  </head>
+  360  <body>
+  361    <p>Hello from CD lab</p>
+  362  </body>
+  363  </html>
+  364  EOF
+  365  git add index.html
+  366  git commit -m "cicd-v3"
+  367  git push
+  368  cat <<'EOF' > .github/workflows/cicd.yml
+  369  name: HTML CI/CD Pipeline
+  370  on:
+  371    push:
+  372      branches:
+  373        - main
+  374      paths:
+  375        - '**.html'
+  376        - '.github/workflows/cicd.yml'
+  377  permissions:
+  378    contents: read
+  379    pages: write
+  380    id-token: write
+  381  concurrency:
+  382    group: "pages"
+  383    cancel-in-progress: false
+  384  jobs:
+  385    ci-html:
+  386      runs-on: ubuntu-latest
+  387      steps:
+  388        - name: Checkout code
+  389          uses: actions/checkout@v4
+  390        - name: Validate HTML syntax
+  391          uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+  392          with:
+  393            root: .
+  394            matching: ".*\\.html"
+  395    cd-deploy:
+  396      needs: ci-html
+  397      runs-on: ubuntu-latest
+  398      environment:
+  399        name: github-pages
+  400        url: ${{ steps.deployment.outputs.page_url }}
+  401      steps:
+  402        - name: Checkout code
+  403          uses: actions/checkout@v4
+  404        - name: Setup Pages
+  405          uses: actions/configure-pages@v5
+  406        - name: Upload artifact
+  407          uses: actions/upload-pages-artifact@v3
+  408          with:
+  409            path: '.'
+  410        - name: Deploy to GitHub Pages
+  411          id: deployment
+  412          uses: actions/deploy-pages@v4
+  413  EOF
+  414  cat <<'EOF' > .github/workflows/bash-ci.yml
+  415  name: Bash Script CI
+  416  on:
+  417    push:
+  418      branches:
+  419        - main
+  420      paths:
+  421        - '**.sh'
+  422        - '.github/workflows/bash-ci.yml'
+  423  jobs:
+  424    ci-bash:
+  425      runs-on: ubuntu-latest
+  426      steps:
+  427        - name: Checkout code
+  428          uses: actions/checkout@v4
+  429        - name: Run ShellCheck on shell scripts
+  430          run: |
+  431            shopt -s globstar nullglob
+  432            files=(**/*.sh)
+  433            if [ ${#files[@]} -gt 0 ]; then
+  434              shellcheck "${files[@]}"
+  435            fi
+  436  EOF
+  437  git add .github/workflows/cicd.yml .github/workflows/bash-ci.yml
+  438  git commit -m "Split HTML and Bash CI workflows"
+  439  git push
+  440  cat <<'EOF' > hello.sh
+  441  #!/bin/bash
+  442  if [ $# == 1 ]
+  443  then
+  444  echo hi $1
+  445  else
+  446  echo need name as param
+  447  fi
+  448  EOF
+  449  git add hello.sh
+  450  git commit -m "bash file v1"
+  451  git push
+  452  cat <<'EOF' > hello.sh
+  453  #!/bin/bash
+  454  if [ "$#" -eq 1 ]; then
+  455    echo "hi $1"
+  456  else
+  457    echo "need name as param"
+  458  fi
+  459  EOF
+  460  git add hello.sh
+  461  git commit -m "bash file v3"
+  462  git push
+  463  sed -i 's/Hello from CD lab/Hello YET AGAIN from CD lab/g' index.html
+  464  git add index.html
+  465  git commit -m "change hello in index.html"
+  466  git push
+  467  sed -i 's/hi \$1/hello \$1/g' hello.sh
+  468  sed -i 's/Hello YET AGAIN from CD lab/Hello from CD lab v4/g' index.html
+  469  git add hello.sh index.html
+  470  git commit -m "edit both test"
+  471  git push
+  472  gh quth login 
+  473  gh auth login 
+  474  ls
+  475  gh repo clone pearse1104/DevOpsCA2q1
+  476  cd DevOpsCA"a1
+  477  cd DevOpsCA2q1
+  478  ls
+  479  cd devopsCA2q1/
+  480  ls
+  481  gh repo clone Marin-Weis/DevOpsCA2q1
+  482  ls
+  483  rm DevOpsCA2q1/
+  484  cd ..
+  485  gh repo clone Marin-Weis/DevOpsCA2q1
+  486  ls
+  487  cd DevOpsCA2q1/
+  488  nano cicd.yml
+  489  nano index.html
+  490  git add .
+  491  git commit -m "Add index.html and cicd.yml"
+  492  git push
+  493  nano cicd.yml 
+  494  git pull
+  495  nano index.html 
+  496  git add .
+  497  git commit -m "Modify index.html"
+  498  git push
+  499  gh run list
+  500  history
+  501  gh run list
+  502  whoami > Me.txt
+  503  history > History.txt
+  504  whoami
+  505  gh repo clone pearse1104/DevOpsCA2q2
+  506  cd devopsCA2q2/
+  507  cd ..
+  508  gh repo clone Marin-Weis/DevOpsCA2q2
+  509  cd DevOpsCA2q2
+  510  mkdir .github/worklows/
+  511  git pull
+  512  ls
+  513  nano hello.sh
+  514  nano index.html
+  515  git add .
+  516  git commit -m "Add Index.html and Hello.sh after added bashci.yml via github"
+  517  git push
+  518  gh run list
+  519  nano hello.sh 
+  520  git add hello.sh 
+  521  git commit -m "Modify hello.sh"
+  522  git push
+  523  nano hello.sh 
+  524  git add hello.sh 
+  525  git commit -m "Add bin/bash as a law"
+  526  git push
+  527  nano index.html 
+  528  git add index.html 
+  529  git commit -m "Modify index.html"
+  530  git push
+  531  git pull
+  532  git config pull.rebase fals
+  533  git push
+  534  git pull
+  535  git config pull.rebase false
+  536  git push
+  537  git pull
+  538  git push
+  539  ls
+  540  cd .github/workflows/
+  541  nano bash-ci.yml 
+  542  git add bash-ci.yml 
+  543  git commit -m "Change CI trigger branch to 'bash-ci.yml'"
+  544  git push
+  545  git checkout -b bash-ci
+  546  nano h
+  547  nano hello.sh
+  548  cd ../..
+  549  nano hello.sh 
+  550  git add hello.sh 
+  551  git commit -m "Update echo message in hello.sh"
+  552  git push -u origin bash-ci 
+  553  git switch main
+  554  git merge bash-ci 
+  555  git push -u origin main
+  556  git add .
+  557  git commit -m ""
+  558  git push
+  559  git add hello.sh 
+  560  nano hello.sh 
+  561  git qdd hello.sh
+  562  git add hello.sh
+  563  git commit -m "add hello.sh"
+  564  git push
+  565  nano hello.sh 
+  566  whoami > Me.txt
+  567  history > History.txt
