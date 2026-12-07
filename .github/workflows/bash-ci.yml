@@ -2,7 +2,7 @@ name: CI
 on:
   push:
     branches: [ main ]
-    paths: [ '**.sh' ]
+    paths: [ '**.sh', '**.html' ]
 
 jobs:
   ci-bash:
